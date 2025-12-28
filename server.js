@@ -12,14 +12,15 @@ mongoose.connect(process.env.MONGODB_URI);
 mongoose.connection.on('connected', () => {
   console.log(`Connected to MongoDB ${mongoose.connection.name}.`);
 });
-
-//Muddlewere:
+//controllers
 const morgan = require('morgan');
-
+const petCtrl=require('./controllers/pets')
+//Muddlewere:
 app.use(morgan('dev'));
 app.use(express.json());
 
 // Routes go here
+app.use('/pets',petCtrl)
 
 app.listen(3000, () => {
   console.log('The express app is ready!');
