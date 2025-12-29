@@ -14,13 +14,13 @@ mongoose.connection.on('connected', () => {
 });
 //controllers
 const morgan = require('morgan');
-const petCtrl=require('./controllers/pets')
+const trackCtrl=require('./controllers/Track')
 //Muddlewere:
 app.use(morgan('dev'));
 app.use(express.json());
 
 // Routes go here
-app.use('/pets',petCtrl)
+app.use('/tracks',trackCtrl)
 
 app.listen(3000, () => {
   console.log('The express app is ready!');
